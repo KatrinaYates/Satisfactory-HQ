@@ -1,7 +1,33 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Satisfactory HQ · Factory Command Center</title><meta name="description" content="Your personal Satisfactory factory command center">
 <style>
 :root{--bg:#f7f8fc;--ink:#282d40;--muted:#67718a;--line:#e3e6f0;--accent:#6953ae;--pink:#f7dcea;--blue:#d9edfb;--mint:#dcf3e5;--purple:#ebe1fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,-apple-system,sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}a{color:#634fa4}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}h1,h2,h3,p{margin:0 0 13px}h1{font-size:clamp(29px,3.5vw,44px);letter-spacing:-1.2px;line-height:1.13}h2{font-size:22px}h3{font-size:17px}p{color:var(--muted)}.shell{display:grid;grid-template-columns:226px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;background:white;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:23px 13px}.brand{font-size:19px;font-weight:850;display:flex;gap:11px;align-items:center;padding:4px 9px 26px}.brand small{display:block;color:#9b8fb5;letter-spacing:1.5px;font-size:10px}.mark{height:35px;width:35px;flex:none;border-radius:11px;background:conic-gradient(#ecabd1,#b4a3e7,#9bcde8,#a4dfc7,#ecabd1)}.nav{display:grid;gap:4px}.nav button{background:transparent;border:0;text-align:left;font-size:13px;color:#647086;padding:12px;border-radius:10px;font-weight:730}.nav button.active,.nav button:hover{background:#f0ebfc;color:#5f48a1}.foot{margin-top:auto;font-size:12px;color:#8a91a3;padding:10px}.main{max-width:1260px;width:100%;margin:0 auto;padding:38px clamp(16px,3.5vw,54px) 90px}.eyebrow{font-weight:850;font-size:11px;letter-spacing:1.5px;color:#8573b2;text-transform:uppercase;margin-bottom:8px}.lead{max-width:730px;margin-bottom:24px}.card,.hero{background:white;border:1px solid var(--line);border-radius:19px;padding:22px;min-width:0}.hero{background:linear-gradient(110deg,#fae5f0,#eeecff 55%,#e6f7ed);padding:27px}.hero h2{font-size:28px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.section{margin:30px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.section h2{margin:0}.tag{display:inline-block;font-size:11px;padding:5px 10px;border-radius:25px;background:#efebfa;color:#6550a6;font-weight:800;margin:2px}.good{background:#e2f5e9;color:#28764f}.warn{background:#fff1de;color:#825818}.btn{display:inline-flex;text-decoration:none;background:var(--accent);border:0;color:white!important;font-size:13px;font-weight:800;border-radius:10px;padding:11px 15px;min-height:44px;align-items:center}.btn.alt{background:#eeeafb;color:#5d479f!important}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e5e7ee;border-radius:13px}.caption{font-size:12px;color:#768095;margin-top:7px}.steps{padding-left:22px;margin:0}.steps li{margin:10px 0}.steps li::marker{color:#7a60b7;font-weight:850}.note{background:#f5f1ff;padding:12px;border-radius:10px;font-size:13px;color:#5c5776}.tiplink{font-size:13px;font-weight:760}.search{display:block;width:100%;border:1px solid #d2d7e5;border-radius:10px;padding:12px;margin:12px 0}.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.filters button{border:1px solid var(--line);background:#fff;color:#596279;border-radius:30px;padding:7px 12px;font-size:12px}.filters button.selected{background:#ece6fc;color:#59409a;border-color:#b9a7e1}.item{border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:15px;justify-content:space-between;align-items:center}.item:last-child{border:0}.tiny{color:#7b8598;font-size:12px}.item strong{display:block}.disclosure{border:1px solid var(--line);border-radius:12px;background:white;margin:9px 0;overflow:hidden}.disclosure summary{cursor:pointer;padding:15px 17px;font-weight:800}.disclosure .detail{padding:0 17px 16px}.campus{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.campus div{padding:19px 5px;border-radius:10px;text-align:center;font-weight:800;font-size:12px}.path{background:#f3f4f9;border:1px dashed #bac1d2;color:#8791a5}.mapimg{display:block;width:100%;max-height:470px;object-fit:contain;border-radius:13px;background:#e3eadf}.chiprow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.chip{font-size:12px;border-radius:7px;background:#f1eef8;padding:8px}.sublinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px}.sublinks a{font-size:13px}.archive{font-size:13px;color:#6b738a}@media(max-width:1050px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.shell{display:block}.side{position:fixed;inset:auto 0 0;height:auto;z-index:20;border-top:1px solid var(--line);border-right:0;padding:7px 6px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 24px #30304b15}.brand,.foot{display:none}.nav{display:flex;overflow-x:auto}.nav button{flex:0 0 auto;min-width:76px;min-height:49px;font-size:11px;text-align:center;padding:7px 5px}.main{padding:23px 15px calc(117px + env(safe-area-inset-bottom))}.grid,.grid3{grid-template-columns:1fr}.hero,.card{padding:19px}.hero h2{font-size:24px}.campus div{font-size:10px;padding:16px 3px}}
-</style></head><body><div class="shell"><aside class="side"><div class="brand"><div class="mark"></div><div>Satisfactory HQ<small>FACTORY COMMAND CENTER</small></div></div><nav class="nav" aria-label="Main pages"><button data-page="today">⌂ Overview</button><button data-page="depot">▦ Supply Depot</button><button data-page="blueprints">◇ Blueprints</button><button data-page="map">◎ World Map</button><button data-page="hq">▤ HQ Plan</button><button data-page="tips">✦ Tips & Guides</button></nav><div class="foot">Living factory plan · Updated through ChatGPT</div></aside><main class="main" id="app"><h1>Satisfactory HQ</h1><p>Loading your factory guide…</p></main></div>
+.towerTools{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:20px 0}
+.towerTools label{font-size:13px;font-weight:700;min-width:0}
+.towerTools select{display:block;width:100%;padding:12px 9px;font:inherit;font-size:16px;color:var(--ink);background:white;border:1px solid #cbc5de;border-radius:11px;margin-top:5px}
+.towerTools select:focus-visible,.towerGuide summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.towerList{width:100%;border-spacing:0;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px;line-height:1.5;margin-bottom:16px}
+.towerList :is(th,td){padding:15px 12px;text-align:left;vertical-align:top}
+.towerList thead{background:#ece7fa;color:#534285}
+.towerList tbody tr+tr>*{border-top:1px solid var(--line)}
+.towerList td:last-child{width:32%}
+.towerList strong{display:inline-block;padding:4px 10px;border-radius:8px;background:var(--blue)}
+.towerList tr:nth-child(even) strong{background:var(--mint)}
+.towerList small{display:block;color:#575f78;margin-top:3px;font-size:12px}
+.towerGuide dl{margin:0}
+.towerGuide dt{font-weight:750;color:#594792}
+.towerGuide dd{margin:2px 0 12px}
+@media(max-width:1020px){
+.towerList,.towerList tbody{display:block;border:0;background:none;overflow:visible}
+.towerList thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.towerList tbody tr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 10px;background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.towerList tbody tr+tr>*,.towerList tbody tr>*{padding:0;border:0}
+.towerList td:nth-child(3){grid-row:1;grid-column:2;font-size:17px}
+.towerList td:not(:nth-child(3)){display:grid;grid-template-columns:90px 1fr;grid-column:1/-1;width:100%}
+.towerList td:not(:nth-child(3))::before{content:attr(data-label);color:#606983;font-size:13px;font-weight:600}
+.towerList small{grid-column:2;margin:0}
+}
+@media(max-width:600px){.towerTools{grid-template-columns:1fr;gap:9px}}
+</style></head><body><div class="shell"><aside class="side"><div class="brand"><div class="mark"></div><div>Satisfactory HQ<small>FACTORY COMMAND CENTER</small></div></div><nav class="nav" aria-label="Main pages"><button data-page="today">⌂ Overview</button><button data-page="depot">▦ Supply Depot</button><button data-page="towers">▥ Towers</button><button data-page="blueprints">◇ Blueprints</button><button data-page="map">◎ World Map</button><button data-page="hq">▤ HQ Plan</button><button data-page="tips">✦ Tips & Guides</button></nav><div class="foot">Living factory plan · Updated through ChatGPT</div></aside><main class="main" id="app"><h1>Satisfactory HQ</h1><p>Loading your factory guide…</p></main></div>
 <script>
 const urls={wiki:"https://satisfactory.wiki.gg/wiki/",map:"https://satisfactory-calculator.com/en/interactive-map",library:"https://satisfactory-calculator.com/en/blueprints",smart:"https://satisfactory-calculator.com/en/blueprints/index/details/id/9169/name/Bare+Bones+Smart+Plating+Factory+(4ppm)",tower:"https://satisfactory-calculator.com/en/blueprints/index/details/id/2905/name/Assembly+Tower+%2B+Storage.MK1"};
 const assemblerImg="https://www.4netplayers.com/images/blog/satisfactory-tier-2-assembler-logistik/1.webp";
@@ -46,11 +72,94 @@ section("Conceptual districts")+'<div class="card"><div class="campus"><div styl
 section("Project sequence")+'<div class="grid"><div class="card"><span class="tag good">PRODUCTION COMPLETE</span><h3>Starter depot ready</h3><p>All 18 tracked items are automated. Check Phase 2 delivery totals; the delivery itself is not yet confirmed.</p></div><div class="card"><span class="tag">NEXT</span><h3>Scout with accurate coordinates</h3><p>Check accessibility, views, resources and construction space.</p></div><div class="card"><span class="tag">LATER</span><h3>Build HQ shell and modules</h3><p>Workspace, storage, observation platform and repeatable blueprint pieces.</p></div><div class="card"><span class="tag">LATER</span><h3>Migrate production family by family</h3><p>Keep old production running until each new building is actually working.</p></div></div>'+
 section("Archive & prior decisions")+'<details class="disclosure"><summary>Confirmed factory history</summary><div class="detail"><p>Space Elevator Phase 1 completed; HUB Tiers 1–4 completed; coal power running; separate iron, copper and steel product containers feeding the starter depot. On November 18, 2026, all 18 tracked starter production items were confirmed automated, including the three Phase 2 components. Phase 2 delivery still unconfirmed.</p></div></details><details class="disclosure"><summary>Earlier eight-stage campus roadmap</summary><div class="detail"><ol class="steps"><li>Plan site</li><li>Build HQ</li><li>Prototype blueprints</li><li>Iron Works</li><li>Assembly Hall</li><li>Steel Works</li><li>Campus connections</li><li>Expand and decorate</li></ol></div></details><details class="disclosure"><summary>Architectural non-negotiables</summary><div class="detail"><p>Pastel pink, blue, mint and purple. Light structural framing and lots of glass. Walkways, labeled personal storage, observation mezzanines and expansion space.</p></div></details><p style="margin-top:14px">'+tip("future")+'</p>'}
 function tipsPage(){return head("REFERENCE · CONTEXTUAL HELP","Tips & Guides","Tap any guide or follow links from the page where the tip matters. Nothing here is required reading.")+'<div class="card">'+tips.map(t=>'<details class="disclosure" id="tip-'+t[0]+'"><summary>'+t[1]+'</summary><div class="detail"><p>'+t[2]+'</p><a href="#'+t[3]+'">Back to related page →</a></div></details>').join("")+'</div>'}
-const pages={today:overview,depot,blueprints,map,hq,tips:tipsPage};
+// Floors are listed from the roof down. The URL holds only the viewing choices.
+function basicIron(id){
+  const rods=id===1?'½ to T3 F2 · ½ to T3 F4':'Split to T3 F5 and storage';
+  const screws=id===1?'T3 F3':'T3 F4';
+  return {
+    name:'Tower '+id+' · Basic Iron',
+    floors:[
+      [6,'Constructor ×2','Screws','F4 + F5 rods','All → '+screws],
+      [5,'Constructor ×2','Iron Rods','F2 ingots','Merge with F4 rods. Split to F6 and F1'],
+      [4,'Constructor ×2','Iron Rods','F2 ingots','Merge with F5 rods → F6 and F1'],
+      [3,'Constructor ×2','Iron Plates','F2 ingots','¾ → T3 F3 · ¼ ↓ F1'],
+      [2,'Smelter ×4','Iron Ingots','Mine · iron ore','½ ↑ F3 · ¼ ↑ F4 · ¼ ↑ F5'],
+      [1,'Storage','Iron Depot','F3 plates, F4 + F5 rods','Store plates. Rods → '+rods]
+    ],
+    guides:[['Basic iron belt splits',[
+      ['F2 · Ingots','Split in half. Send one belt to F3 and split the second evenly between F4 and F5.'],
+      ['F3 · Plates','Split twice. Send one half to Tower 3. Split the other half between storage and Tower 3. Merge the two outbound lines.'],
+      ['F5 · Rods','Merge F4 and F5 rods before splitting to F6 and F1. Once F6 backs up, the remaining rods flow to F1.'],
+      ['F1 · Rods',id===1?'Split the outbound rods evenly between Tower 3’s screws and rotors.':'Split between storage and Tower 3’s modular frames. Once the frames belt fills, extra rods go to storage.']
+    ]]]
+  };
+}
+const towerPlans=[
+  {name:'Tower 3 · Advanced Iron',
+   floors:[
+    [6,'Assembler ×2','Smart Plating','F3 reinforced plates + F4 rotors','All ↓ F1 storage','1 active'],
+    [5,'Assembler ×2','Modular Frames','F3 reinforced plates + Tower 2 rods','All ↓ F1 storage','1 active'],
+    [4,'Assembler ×2','Rotors','Tower 1 rods + Tower 2 screws + F2 screws','½ ↑ F6 · ½ ↓ F1 storage','1 active'],
+    [3,'Assembler ×2','Reinforced Iron Plates','Both towers’ plates + Tower 1 screws + F2 screws','½ ↓ F1 storage · ½ ↑ split between F5 and F6','Both active'],
+    [2,'Constructor ×2','Screws','Tower 1 rods','First → F3. Split second ½ to F4 and ½ to storage.'],
+    [1,'Storage','Depot & Imports','Towers 1 and 2 + finished parts','Send imports upstairs. Store finished parts here.']
+   ],
+   guides:[
+    ['Incoming belts from Towers 1 and 2',[
+      ['Plates · Both towers','From each tower, send half to F3. Split the other half between F3 and basic storage. Merge the incoming plates and split evenly between the F3 assemblers.'],
+      ['Rods · Tower 1','Split evenly between F2 and F4. Split the F2 belt again between both constructors.'],
+      ['Rods · Tower 2','Split between F5 and basic storage. When F5 backs up, extra rods flow to storage.'],
+      ['Screws · Keep two belts','Tower 1 → F3. Tower 2 → F4. Use separate Mk.2 belts and lifts, including after each merge.']
+    ]],
+    ['Floor splits and mergers',[
+      ['F2 → F3 · Screws','Merge the first constructor with Tower 1 screws. Split evenly between both F3 assemblers.'],
+      ['F2 → F4 · Screws','Split the second constructor in half before merging. Send half to storage and merge half with Tower 2 screws for the active rotor assembler.'],
+      ['F3 · Reinforced iron plates','Send one assembler to storage. Split the other evenly between F5 and F6. Let F6 fill up so the extra flows to F5.'],
+      ['F4 · Rotors','Split evenly between F6 and storage.'],
+      ['F5 and F6 · Finished parts','Run separate belts down to storage for modular frames and smart plating.']
+    ]]
+   ]},
+  basicIron(1),basicIron(2)
+];
+function towers(){
+  return head('IRON WORKS · 3×3 BLUEPRINTS','Towers','Choose a tower and a floor to see where each belt goes.')+
+    '<div class="towerTools"><label>Tower<select id="towerPick"></select></label><label>Floor<select id="floorPick"></select></label></div><div id="towerView" aria-live="polite"></div>';
+}
+function drawTower(){
+  const [,key,level]=location.hash.split('/');
+  const tower=document.getElementById('towerPick'),floor=document.getElementById('floorPick');
+  const ids=['3','1','2'];
+  towerPlans.forEach((plan,i)=>tower.add(new Option(plan.name,ids[i])));
+  tower.value=ids.includes(key)?key:'3';
+  const plan=towerPlans[tower.selectedIndex];
+  floor.add(new Option('All floors',''));
+  plan.floors.forEach(([n,,product])=>floor.add(new Option('F'+n+' · '+product,n)));
+  if(plan.floors.some(([n])=>String(n)===level))floor.value=level;
+  function show(){
+    const labels=['Floor','Blueprint','Product','Input','Destination'];
+    const rows=plan.floors.filter(([n])=>!floor.value||String(n)===floor.value);
+    document.getElementById('towerView').innerHTML=`
+      <table class="towerList" aria-label="${plan.name}">
+      <thead><tr>${labels.map(label=>'<th scope="col">'+label+'</th>').join('')}</tr></thead>
+      <tbody>${rows.map(([n,bp,product,input,dest,active])=>`<tr>
+        <th scope="row"><strong>F${n}</strong></th>
+        <td data-label="Blueprint">${bp}${active?'<small>'+active+'</small>':''}</td>
+        <td><b>${product}</b></td>
+        <td data-label="Input">${input}</td>
+        <td data-label="Destination">${dest}</td></tr>`).join('')}</tbody></table>
+      ${plan.guides.map(([title,items])=>`<details class="disclosure towerGuide"><summary>${title}</summary><div class="detail"><dl>
+        ${items.map(([term,desc])=>'<dt>'+term+'</dt><dd>'+desc+'</dd>').join('')}
+      </dl></div></details>`).join('')}`;
+  }
+  tower.onchange=()=>{history.replaceState(null,'','#towers/'+tower.value);render();document.getElementById('towerPick').focus({preventScroll:true})};
+  floor.onchange=()=>{history.replaceState(null,'','#towers/'+tower.value+(floor.value?'/'+floor.value:''));show()};
+  show();
+}
+const pages={today:overview,depot,towers,blueprints,map,hq,tips:tipsPage};
 let itemFilter="All",searchText="";
 function drawFilters(){const items=["All","Automated","Missing","Now","Soon","Optional","Iron","Copper","Steel","Advanced"];document.getElementById("filters").innerHTML=items.map(x=>'<button data-filter="'+x+'" class="'+(x===itemFilter?"selected":"")+'">'+x+'</button>').join("")}
 function drawItems(){const items=inventory.filter(x=>{const status=automated.has(x[0])?"Automated":(x[0]==="Stator"||x[0]==="Versatile Framework"||x[0]==="Automated Wiring"||x[0]==="Motor")?"Missing":"Suggested";return(itemFilter==="All"||itemFilter===status||x[1]===itemFilter||x[2]===itemFilter)&&x.join(" ").toLowerCase().includes(searchText.toLowerCase())});document.getElementById("itemList").innerHTML=items.map(x=>{const done=automated.has(x[0]),missing=["Stator","Versatile Framework","Automated Wiring","Motor"].includes(x[0]),label=done?"Automated":missing?"Not automated":"Suggested";return '<div class="item"><div><strong>'+x[0]+'</strong><div class="tiny">'+x[4]+'</div></div><div style="text-align:right"><span class="tag '+(done?"good":missing?"warn":"")+'">'+label+'</span><div class="tiny">'+(x[0]==="Motor"?"Can wait":x[0]==="Stator"||x[0]==="Versatile Framework"||x[0]==="Automated Wiring"?"Build next":x[3])+'</div></div></div>'}).join("")||'<p>No matching items.</p>'}
-function render(){const hash=decodeURIComponent(location.hash.slice(1)).split("/"),p=pages[hash[0]]?hash[0]:"today";document.getElementById("app").innerHTML=pages[p]();document.querySelectorAll(".nav button").forEach(b=>{b.classList.toggle("active",b.dataset.page===p);b.setAttribute("aria-current",String(b.dataset.page===p))});if(p==="depot"){drawFilters();drawItems();document.getElementById("searchItems").value=searchText}if(p==="tips"&&hash[1]){const d=document.getElementById("tip-"+hash[1]);if(d){d.open=true;d.scrollIntoView({block:"start"})}}}
+function render(){const hash=decodeURIComponent(location.hash.slice(1)).split("/"),p=pages[hash[0]]?hash[0]:"today";document.getElementById("app").innerHTML=pages[p]();document.querySelectorAll(".nav button").forEach(b=>{b.classList.toggle("active",b.dataset.page===p);b.setAttribute("aria-current",String(b.dataset.page===p))});if(p==="towers")drawTower();if(p==="depot"){drawFilters();drawItems();document.getElementById("searchItems").value=searchText}if(p==="tips"&&hash[1]){const d=document.getElementById("tip-"+hash[1]);if(d){d.open=true;d.scrollIntoView({block:"start"})}}}
 document.addEventListener("click",e=>{const filter=e.target.closest("[data-filter]");if(filter){itemFilter=filter.dataset.filter;drawFilters();drawItems();return}const b=e.target.closest("[data-page]");if(b){location.hash=b.dataset.page;render();window.scrollTo(0,0)}});
 document.addEventListener("input",e=>{if(e.target.id==="searchItems"){searchText=e.target.value;drawItems()}});
 addEventListener("hashchange",render);render();
