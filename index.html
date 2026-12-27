@@ -32,6 +32,8 @@
 .trackKey span+span{background:var(--blue);color:#244b74}
 .pick:after{flex-shrink:0}
 .pick>span{min-width:0}
+.pick .needs{display:block;margin-top:4px;font-size:14px;font-weight:650;color:#52368b}
+.needs>span{font-size:12px;font-weight:550;color:#565f78;margin-right:4px}
 .lanes{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .back{background:var(--mint);color:#20583e}
 .front{background:var(--blue);color:#244b74}
@@ -94,27 +96,27 @@ function tipsPage(){return head("REFERENCE · CONTEXTUAL HELP","Tips & Guides","
 // Each route describes the next physical stop, including intermediate mergers.
 const up=(floor,part)=>({side:'back',floor,part});
 const down=(floor,part)=>({side:'front',floor,part});
-const floorPlan=(product,blueprint,inputs,setup,routes)=>({product,blueprint,inputs,setup,routes});
+const floorPlan=(product,blueprint,items,inputs,setup,routes)=>({product,blueprint,items,inputs,setup,routes});
 function basicFloors(id){
   const first=id===1;
   return [
-    floorPlan('Storage & exports','Storage containers',
+    floorPlan('Storage & exports','Storage containers','Plates + Rods + Screws',
       ['Plates from Floor 3','Spare rods from Floor 4','Screws from Floor 6'],
       ['Split one plate belt in half. Store half of that belt and merge the rest with the unsplit belt for export.',
        first?'Send all spare rods to Tower 3. Split them there.':'Split spare rods between storage and Tower 3. When the export belt fills, extra rods go to storage.'],
       [{side:'bridge',floor:1,part:'Plates, rods and screws on separate belts'}]),
-    floorPlan('Iron Ingots','4 smelters',['Iron ore from the mine'],
+    floorPlan('Iron Ingots','4 smelters','Iron Ore',['Iron ore from the mine'],
       ['Merge onto a Mk.2 belt. Split in half, then split one half again.'],
       [up(3,'½ for plates'),up(4,'¼ for rods'),up(5,'¼ for rods')]),
-    floorPlan('Iron Plates','2 constructors',['Ingots from Floor 2'],
+    floorPlan('Iron Plates','2 constructors','Iron Ingots',['Ingots from Floor 2'],
       ['Keep the two outputs separate until Floor 1.'],
       [down(1,'Both plate belts for storage and export')]),
-    floorPlan('Iron Rods','2 constructors',['Ingots from Floor 2','Rods coming down from Floor 5'],
+    floorPlan('Iron Rods','2 constructors','Iron Ingots',['Ingots from Floor 2','Rods coming down from Floor 5'],
       ['Merge both floors’ rods here. Split evenly. When Floor 6 fills, spare rods flow to Floor 1.'],
       [up(6,'Rods for screws'),down(1,'Spare rods for export')]),
-    floorPlan('Iron Rods','2 constructors',['Ingots from Floor 2'],[],
+    floorPlan('Iron Rods','2 constructors','Iron Ingots',['Ingots from Floor 2'],[],
       [down(4,'All rods for the merger')]),
-    floorPlan('Screws','2 constructors',['Merged rods from Floor 4'],
+    floorPlan('Screws','2 constructors','Rods',['Merged rods from Floor 4'],
       ['Merge both screw belts onto one Mk.2 belt.'],
       [down(1,'All screws for Tower 3')])
   ];
@@ -123,25 +125,25 @@ const oneAssembler='2 assemblers · 1 on, 1 off';
 const ironTowers={
   1:basicFloors(1),2:basicFloors(2),
   3:[
-    floorPlan('Storage & incoming belts','Storage containers',
+    floorPlan('Storage & incoming belts','Storage containers','Plates + Rods + Screws',
       ['Plates, rods and screws from Towers 1 and 2','Two screw belts coming down from Floor 2'],
       ['Merge the plate belts. Split Tower 1 rods in half.',
        'Keep two Mk.2 screw lines. Merge A with Tower 1 screws. Store half of B and merge the rest with Tower 2 screws.',
        'Store finished parts in separate bins.'],
       [up(2,'½ of Tower 1 rods'),up(3,'Plates and screw line A on separate belts'),up(4,'Other ½ of Tower 1 rods and screw line B on separate belts'),up(5,'All Tower 2 rods')]),
-    floorPlan('Screws','2 constructors',['Tower 1 rods from Floor 1'],
+    floorPlan('Screws','2 constructors','Rods',['Tower 1 rods from Floor 1'],
       ['Split rods evenly between constructors. Keep the two screw belts separate.'],
       [down(1,'A · First constructor → merge with Tower 1 screws, then back ↑ Floor 3'),
        down(1,'B · Second constructor → store half, merge half with Tower 2 screws, then back ↑ Floor 4')]),
-    floorPlan('Reinforced Iron Plates','2 assemblers · Both on',
+    floorPlan('Reinforced Iron Plates','2 assemblers · Both on','Plates + Screws',
       ['Plates from Floor 1','Screw line A from Floor 1'],
       ['Split each input evenly between assemblers. Split only the second assembler’s output. When Floor 6 fills, extra plates go to Floor 5.'],
       [up(5,'½ of the second assembler’s plates'),up(6,'½ of the second assembler’s plates'),down(1,'All plates from the first assembler for storage')]),
-    floorPlan('Rotors',oneAssembler,['Tower 1 rods from Floor 1','Screw line B from Floor 1'],[],
+    floorPlan('Rotors',oneAssembler,'Rods + Screws',['Tower 1 rods from Floor 1','Screw line B from Floor 1'],[],
       [up(6,'½ for Smart Plating'),down(1,'½ for storage')]),
-    floorPlan('Modular Frames',oneAssembler,['Reinforced plates from Floor 3','Tower 2 rods from Floor 1'],[],
+    floorPlan('Modular Frames',oneAssembler,'Reinforced Plates + Rods',['Reinforced plates from Floor 3','Tower 2 rods from Floor 1'],[],
       [down(1,'All frames for storage')]),
-    floorPlan('Smart Plating',oneAssembler,['Reinforced plates from Floor 3','Rotors from Floor 4'],[],
+    floorPlan('Smart Plating',oneAssembler,'Reinforced Plates + Rotors',['Reinforced plates from Floor 3','Rotors from Floor 4'],[],
       [down(1,'All Smart Plating for storage')])
   ]
 };
@@ -169,11 +171,11 @@ function drawTower(){
     const floors=ironTowers[id];
     view.innerHTML=`<div class="switch" role="group" aria-label="Choose a tower">${[1,2,3].map(i=>
       `<button data-tower="${i}" aria-pressed="${i===id}">Tower ${i}<span>${i===3?'Advanced Iron':'Basic Iron'}</span></button>`).join('')}</div>
-      <p class="hint">3×3 blueprints · Tap a floor for inputs and splits.</p>
-      ${floors.map(({product,blueprint,inputs,setup,routes},index)=>{
+      <p class="hint">3×3 blueprints · Tap a floor for belt splits and routing.</p>
+      ${floors.map(({product,blueprint,items,inputs,setup,routes},index)=>{
         const n=index+1;
         return `<article><button class="pick" data-floor="${n}" aria-expanded="${open===n}" aria-controls="belts-${n}">
-          <b>Floor ${n}</b><span>${product}<small>${blueprint}</small><span class="lanes">${trackRows(routes,true)}</span></span></button>
+          <b>Floor ${n}</b><span>${product}<span class="needs"><span>Input</span> ${items}</span><small>${blueprint}</small><span class="lanes">${trackRows(routes,true)}</span></span></button>
           <div class="wire" id="belts-${n}" ${open===n?'':'hidden'}>
             <h3>Bring in</h3><ul>${list(inputs)}</ul>
             ${setup.length?`<h3>On this floor</h3><ol>${list(setup)}</ol>`:''}
