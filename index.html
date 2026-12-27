@@ -28,6 +28,10 @@
 .wire ul{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .wire .go{display:block;width:100%;padding:12px;margin-top:16px;border-radius:10px;border:none;background:#eee9fa;color:#54398c;font-weight:700;font-size:14px}
 @media(max-width:520px){.build .pick{gap:10px;padding:12px}.pick b{padding:8px;font-size:13px}.build .wire{padding:13px}.build .hint{font-size:13px}.switch span{font-size:11px}}
+.trackKey{display:flex;gap:8px;margin:0 0 14px;font-size:14px;font-weight:750;text-align:center}
+.trackKey span{flex:1;padding:9px 4px;border-radius:10px;background:var(--mint);color:#20583e}
+.trackKey span+span{background:var(--blue);color:#244b74}
+.wire h3:before{display:none}
 </style></head><body><div class="shell"><aside class="side"><div class="brand"><div class="mark"></div><div>Satisfactory HQ<small>FACTORY COMMAND CENTER</small></div></div><nav class="nav" aria-label="Main pages"><button data-page="today">⌂ Overview</button><button data-page="depot">▦ Supply Depot</button><button data-page="towers">▥ Towers</button><button data-page="blueprints">◇ Blueprints</button><button data-page="map">◎ World Map</button><button data-page="hq">▤ HQ Plan</button><button data-page="tips">✦ Tips & Guides</button></nav><div class="foot">Living factory plan · Updated through ChatGPT</div></aside><main class="main" id="app"><h1>Satisfactory HQ</h1><p>Loading your factory guide…</p></main></div>
 <script>
 const urls={wiki:"https://satisfactory.wiki.gg/wiki/",map:"https://satisfactory-calculator.com/en/interactive-map",library:"https://satisfactory-calculator.com/en/blueprints",smart:"https://satisfactory-calculator.com/en/blueprints/index/details/id/9169/name/Bare+Bones+Smart+Plating+Factory+(4ppm)",tower:"https://satisfactory-calculator.com/en/blueprints/index/details/id/2905/name/Assembly+Tower+%2B+Storage.MK1"};
@@ -60,7 +64,11 @@ function depot(){return head("CONFIRMED PRODUCTION · 18 / 18","Starter supply d
 section("Search your production inventory")+'<div class="card"><input class="search" id="searchItems" type="search" placeholder="Search by item or use…" aria-label="Search items"><div id="filters" class="filters"></div><div id="itemList"></div><p class="tiny">Automated means you confirmed a working production line. Optional items are suggestions, not missing checklist requirements.</p></div>'+
 section("What to keep running")+'<div class="grid3"><div class="card"><h3>Building supplies</h3><p>Maintain the iron, copper, concrete, steel and advanced-part containers so you have supplies for your next campus.</p>'+tip("storage")+'</div><div class="card"><h3>Space Elevator outputs</h3><p>Stockpile <strong>1,000 Smart Plating</strong>, <strong>1,000 Versatile Framework</strong>, and <strong>100 Automated Wiring</strong> for the Phase 2 delivery.</p>'+link(urls.wiki+"Space_Elevator","Phase 2 reference")+'</div><div class="card"><h3>Future expansion</h3><p>Motors and Encased Industrial Beams are already automated, giving you a head start on higher-tier construction. No extra starter build is required before scouting.</p>'+tip("future")+'</div></div>'+
 section("Assembly reference")+'<div class="grid"><div class="card">'+img(assemblerImg,"Real Satisfactory assembly station reference")+'<p class="caption">Example in-game assembly area.</p></div><div class="card"><h3>Keep the temporary depot intact</h3><p>Do not spend time rebuilding your storage. Build your permanent HQ separately and keep this factory supplying construction materials.</p>'+tip("storage")+'<p>'+tip("manifold")+'</p></div></div>'}
-function blueprints(){return head("ACTUAL DOWNLOAD SOURCES","Blueprints worth downloading","Start with reusable practical modules; check compatibility before committing resources.")+
+function trackKey(){
+  return '<div class="trackKey"><span>↑ Back · Up</span><span>↓ Front · Down</span></div>';
+}
+function blueprints(){return head("IRON WORKS","Blueprints","3×3 floors with a conveyor basement.")+
+  trackKey()+'<div class="card"><h2>Joining belts</h2><p>Send the higher belt down the front. Merge it with the matching part below. If the combined belt needs to go up, use the back.</p>'+btn("towers","View towers")+'</div>'+section("Blueprints worth downloading")+
 '<div class="grid3"><div class="card"><span class="tag good">RESEARCHED OPTION</span><h3>Bare Bones Smart Plating Factory</h3><p>Community Smart Plating blueprint (4 per minute). Useful as a Phase 2 reference, though a three-assembler temporary setup may be more efficient for you right now.</p>'+link(urls.smart,"See previews and download")+'</div><div class="card"><span class="tag warn">OLDER BLUEPRINT</span><h3>Assembly Tower + Storage Mk.1</h3><p>Assemblers plus storage in one compact design. Older upload; confirm game-version compatibility before installing.</p>'+link(urls.tower,"See previews and download")+'</div><div class="card"><span class="tag">CURATED SEARCH</span><h3>Storage and assembly modules</h3><p>Explore compact Mk.1 designs with belt access and room to expand; not every listing fits the Mk.1 Designer.</p>'+link(urls.library,"Browse downloadable blueprints")+'</div></div>'+
 section("How to choose a good download")+'<div class="card"><ol class="steps"><li>Check for a genuine .sbp blueprint download, not a whole-map megaprint.</li><li>Confirm it fits 32 × 32 × 32 m if you intend to load it into Blueprint Designer Mk.1.</li><li>Review version, screenshot, build materials, unlocks, and input/output directions.</li><li>Test a copy in an empty patch before connecting it to existing production.</li></ol>'+tip("blueprint")+'</div>'+
 section("Future download wishlist")+'<div class="grid"><div class="card"><h3>Useful immediately</h3><p>Compact assembler modules · labeled storage · simple conveyor junctions · machine service aisles.</p></div><div class="card"><h3>Save for dream HQ</h3><p>Glass facades · skybridges · modular iron/steel production pods · observation decks.</p></div></div>'}
@@ -78,23 +86,23 @@ function basicFloors(id){
   const first=id===1;
   return [
     ['Storage','Storage containers',
-      ['Plates from Floor 3','Spare rods from Floors 4 and 5'],
-      ['Store the plates here.',first?'Split rods in half. Send one belt to Tower 3, Floor 2 and the other to Tower 3, Floor 4.':'Split rods between storage and Tower 3, Floor 5. When the Floor 5 belt fills, extra rods go to storage.']],
+      ['Plates from Floor 3','Spare rods from Floor 4'],
+      ['Store the plates here.',first?'Send the rods to Tower 3. Split them there on Floor 1.':'Split rods between storage and Tower 3, Floor 5. When the Floor 5 belt fills, extra rods go to storage.']],
     ['Iron Ingots','4 smelters',
       ['Iron ore from the mine'],
-      ['Merge the ingots onto a Mk.2 belt.','Split in half. Send one half to Floor 3 for plates.','Split the other half evenly between Floors 4 and 5 for rods.']],
+      ['Merge the ingots onto a Mk.2 belt.','Back ↑ Split in half. Send half to Floor 3 for plates.','Split the other half evenly between Floors 4 and 5 for rods.']],
     ['Iron Plates','2 constructors',
       ['Iron ingots from Floor 2'],
-      ['Send one constructor’s belt straight to Tower 3, Floor 3.','Split the second belt in half. Send half to Floor 1 storage and merge half onto the Tower 3 belt.']],
+      ['Front ↓ Take both belts to Floor 1. Send the first to Tower 3.','Split the second belt in half. Send half to Floor 1 storage and merge half onto the Tower 3 belt.']],
+    ['Iron Rods','2 constructors',
+      ['Iron ingots from Floor 2','Front ↓ Rods from Floor 5 for the merger'],
+      ['Merge your rods with the rods coming down from Floor 5.','Split evenly. Back ↑ Floor 6 for screws. Front ↓ Floor 1 for export.','When Floor 6 fills, extra rods flow to Floor 1.']],
     ['Iron Rods','2 constructors',
       ['Iron ingots from Floor 2'],
-      ['Merge both rod belts and send them up to Floor 5.']],
-    ['Iron Rods','2 constructors',
-      ['Iron ingots from Floor 2'],
-      ['Merge these rods with the rods from Floor 4.','Split between Floor 6 and Floor 1. Once the screw machines fill up, extra rods go to Floor 1.']],
+      ['Front ↓ Send both constructors’ rods to Floor 4. Merge with the rods there.']],
     ['Screws','2 constructors',
-      ['Iron rods from Floor 5'],
-      ['Merge both screw belts onto one Mk.2 belt.','Send the whole belt to Tower 3, '+(first?'Floor 3 for reinforced plates.':'Floor 4 for rotors.')]]
+      ['Back ↑ Merged rods from Floor 4'],
+      ['Merge both screw belts onto one Mk.2 belt.','Front ↓ Take it to Floor 1, then across to Tower 3, '+(first?'Floor 3 for reinforced plates.':'Floor 4 for rotors.')]]
   ];
 }
 const oneAssembler='2 assemblers · 1 on, 1 off';
@@ -103,22 +111,22 @@ const ironTowers={
   3:[
     ['Storage & incoming belts','Storage containers',
       ['From each basic tower, bring plates, rods and screws on separate belts.'],
-      ['Plates → Floor 3. Merge both plate belts.','Rods from Tower 1 → split evenly between Floors 2 and 4.','Rods from Tower 2 → Floor 5.','Screws → keep two separate Mk.2 belts. Tower 1 feeds Floor 3. Tower 2 feeds Floor 4.','Keep a separate bin for each finished part.']],
+      ['Merge both plate belts. Back ↑ Floor 3.','Tower 1 rods → split evenly. Back ↑ Floors 2 and 4.','Tower 2 rods → back ↑ Floor 5.','Merge screws here on two separate Mk.2 belts. Tower 1 + first constructor from Floor 2 → back ↑ Floor 3.','Tower 2 + half the second constructor from Floor 2 → back ↑ Floor 4.','Keep a separate bin for each finished part.']],
     ['Screws','2 constructors',
       ['Rods from Tower 1. Split the Floor 2 supply evenly between both constructors.'],
-      ['First constructor → send everything to Floor 3.','Second constructor → split in half. Send half to Floor 4 and half to Floor 1 storage.']],
+      ['Front ↓ First belt to Floor 1. Merge with Tower 1 screws, then back ↑ Floor 3.','Front ↓ Second belt to Floor 1. Store half. Merge half with Tower 2 screws, then back ↑ Floor 4.']],
     ['Reinforced Iron Plates','2 assemblers · Both on',
-      ['Plates from both towers → split evenly between assemblers.','Screws from Tower 1 and Floor 2 → merge onto a Mk.2 belt, then split evenly between assemblers.'],
-      ['First assembler → send everything to Floor 1 storage.','Second assembler → split evenly between Floors 5 and 6. When Floor 6 fills up, the extra goes to Floor 5.']],
+      ['Plates from both towers → split evenly between assemblers.','Back ↑ Screw belt merged on Floor 1 with Tower 1 screws. Split evenly between assemblers.'],
+      ['First assembler → front ↓ Floor 1 storage.','Second assembler → back ↑ Split evenly between Floors 5 and 6. When Floor 6 fills up, the extra goes to Floor 5.']],
     ['Rotors',oneAssembler,
-      ['Rods from Tower 1','Screws from Tower 2 and Floor 2 → merge onto a Mk.2 belt.'],
-      ['Split in half. Send half to Floor 6 for Smart Plating and half to Floor 1 storage.']],
+      ['Rods from Tower 1','Back ↑ Screw belt merged on Floor 1 with Tower 2 screws.'],
+      ['Split in half. Back ↑ Floor 6 for Smart Plating. Front ↓ Floor 1 storage.']],
     ['Modular Frames',oneAssembler,
       ['Reinforced iron plates from Floor 3','Rods from Tower 2'],
-      ['Send everything to Floor 1 storage.']],
+      ['Front ↓ Send everything to Floor 1 storage.']],
     ['Smart Plating',oneAssembler,
       ['Reinforced iron plates from Floor 3','Rotors from Floor 4'],
-      ['Send everything to Floor 1 storage.']]
+      ['Front ↓ Send everything to Floor 1 storage.']]
   ]
 };
 function towers(){
@@ -134,7 +142,7 @@ function drawTower(){
     const floors=ironTowers[id];
     view.innerHTML=`<div class="switch" role="group" aria-label="Choose a tower">${[1,2,3].map(i=>
       `<button data-tower="${i}" aria-pressed="${i===id}">Tower ${i}<span>${i===3?'Advanced Iron':'Basic Iron'}</span></button>`).join('')}</div>
-      <p class="hint">3×3 blueprints · Tap a floor for belt directions.</p>
+      ${trackKey()}<p class="hint">Tap a floor for belt directions.</p>
       ${floors.map(([product,blueprint,inputs,outputs],index)=>{
         const n=index+1;
         return `<article><button class="pick" data-floor="${n}" aria-expanded="${open===n}" aria-controls="belts-${n}">
