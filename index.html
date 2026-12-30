@@ -129,8 +129,8 @@ const towersPlan={
   ],
   4:[
     depotFloor('Assembly routing','All five outputs','Keep the stator return local. Optionally run separate storage belts to T3.'),
-    assembly('Versatile Framework','Modular Frames + Steel Beams','Deliver directly to the Space Elevator from storage.'),
     assembly('Stators','Steel Pipes + Wire','Split between Motors and Automated Wiring at the base. Store surplus once both lines fill.',['As needed','Surplus']),
+    assembly('Versatile Framework','Modular Frames + Steel Beams','Deliver directly to the Space Elevator from storage.'),
     assembly('Motors','Rotors + Stators','Export to T8 for Modular Engines.'),
     assembly('Automated Wiring','Stators + Cable','Export to T8 for Adaptive Control Units.'),
     assembly('Encased Industrial Beams','Steel Beams + Concrete','Bring in concrete separately. Export beams to T8 for Heavy Modular Frames.')
@@ -162,7 +162,7 @@ const towersPlan={
   ]
 };
 const names=['','Basic Iron','Basic Iron','Advanced Iron','Assembly','Copper','Steel','Electronics','Manufacturing'];
-const notes=['','Built · Shared storage under T1 serves both iron towers.','Built · Storage shares travel to T1.','Built · Smart Plating runs on floor 6.','Empty · Proposed assembler layout. Start with one machine per product as supplies allow. Shared storage under T3 is optional.','Planned · Assumes 120 copper ore/min.','Existing steel factory · Proposed layout for 90 iron ore and 90 coal/min.','Proposed · Import plastic from oil processing.','Proposed · Import rubber. Versatile Framework comes straight from T4.'];
+const notes=['','Built · Shared storage under T1 serves both iron towers.','Built · Storage shares travel to T1.','Built · Smart Plating runs on floor 6.','In progress · Stators placed on floor 2. Versatile Framework is planned for floor 3. Shared storage under T3 is optional.','Planned · Assumes 120 copper ore/min.','Existing steel factory · Proposed layout for 90 iron ore and 90 coal/min.','Proposed · Import plastic from oil processing.','Proposed · Import rubber. Versatile Framework comes straight from T4.'];
 function productionWeb(){
  const recipes=new Map(), sites=new Map();
  for(const [id,list] of Object.entries(towersPlan))list.slice(1).forEach(({product,items},i)=>{
