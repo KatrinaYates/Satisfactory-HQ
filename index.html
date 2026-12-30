@@ -120,15 +120,15 @@ const towersPlan={
   1:[depotFloor('Shared storage · T1 + T2','Iron Plates + Iron Rods + Screws','Merge matching products from both towers after local splits. Keep a separate bin and export belt for each part.'),...basicIron.slice(1)],
   2:[depotFloor('Transfer to T1','Iron Plates + Iron Rods + Screws','Route storage shares across to the containers under T1. Keep the return belts here.'),...basicIron.slice(1)],
   3:[
-    depotFloor('Advanced iron storage','Screws + Reinforced Iron Plates + Rotors + Modular Frames','Keep local splits separate from imports. Reserve space here for T4 exports if you share storage.'),
+    depotFloor('Advanced iron storage','Screws + Reinforced Iron Plates + Rotors + Modular Frames + Smart Plating','Keep local splits separate from imports. Reserve space here for T4 exports if you share storage.'),
     factory('Screws','2 constructors','Iron Rods',['¾','¼'],'Split local screws before adding imports. Return one belt plus half of the other. Store the rest.'),
-    factory('Reinforced Iron Plates','2 assemblers · both on','Iron Plates + Screws',half,'Return half for frames. Export the stored share to T4 for Smart Plating.'),
-    factory('Rotors',oneAssembler,'Iron Rods + Screws',storageOnly,'Export to T4 for Motors and Smart Plating. If Smart Plating stays here, keep the original half-up split.'),
-    factory('Modular Frames',oneAssembler,'Reinforced Iron Plates + Iron Rods',storageOnly,'Feed T4 and T8 from storage.')
+    factory('Reinforced Iron Plates','2 assemblers · both on','Iron Plates + Screws',half,'Return half for Modular Frames and Smart Plating. Store the rest.'),
+    factory('Rotors',oneAssembler,'Iron Rods + Screws',half,'Return half for Smart Plating. Export the stored share to T4 for Motors.'),
+    factory('Modular Frames',oneAssembler,'Reinforced Iron Plates + Iron Rods',storageOnly,'Feed T4 and T8 from storage.'),
+    factory('Smart Plating',oneAssembler,'Reinforced Iron Plates + Rotors',storageOnly,'Send Smart Plating from storage to T8 for Modular Engines.')
   ],
   4:[
-    depotFloor('Assembly routing','All six outputs','Keep the stator return local. Optionally run separate storage belts to T3.'),
-    assembly('Smart Plating','Reinforced Iron Plates + Rotors','Feed Modular Engines in T8. Skip this floor if T3 already makes enough.'),
+    depotFloor('Assembly routing','All five outputs','Keep the stator return local. Optionally run separate storage belts to T3.'),
     assembly('Versatile Framework','Modular Frames + Steel Beams','Deliver directly to the Space Elevator from storage.'),
     assembly('Stators','Steel Pipes + Wire','Split between Motors and Automated Wiring at the base. Store surplus once both lines fill.',['As needed','Surplus']),
     assembly('Motors','Rotors + Stators','Export to T8 for Modular Engines.'),
@@ -157,12 +157,12 @@ const towersPlan={
   8:[
     depotFloor('Final assembly storage','Heavy Modular Frames + Modular Engines + Adaptive Control Units','Return frames here for the upper floor. Export both finished project parts to the elevator.'),
     factory('Heavy Modular Frames','1 manufacturer · custom floor','Modular Frames + Steel Pipes + Encased Industrial Beams + Screws',['All',''],'Return the first 100 frames for Adaptive Control Units. Store any extras.'),
-    manufacturer('Modular Engines','Motors + Rubber + Smart Plating','Deliver 500 to the Space Elevator.'),
+    manufacturer('Modular Engines','Motors + Rubber + Smart Plating','Bring in Smart Plating from T3. Deliver 500 Modular Engines to the Space Elevator.'),
     manufacturer('Adaptive Control Units','Automated Wiring + Circuit Boards + Heavy Modular Frames + Computers','Deliver 100 to the Space Elevator.')
   ]
 };
 const names=['','Basic Iron','Basic Iron','Advanced Iron','Assembly','Copper','Steel','Electronics','Manufacturing'];
-const notes=['','Built · Shared storage under T1 serves both iron towers.','Built · Storage shares travel to T1.','Built · The five-floor plan assigns Smart Plating to T4. If your original sixth floor still makes it, keep that line and skip T4 floor 2.','Empty · Proposed assembler layout. Start with one machine per product as supplies allow. Shared storage under T3 is optional.','Planned · Assumes 120 copper ore/min.','Existing steel factory · Proposed layout for 90 iron ore and 90 coal/min.','Proposed · Import plastic from oil processing.','Proposed · Import rubber. Versatile Framework comes straight from T4.'];
+const notes=['','Built · Shared storage under T1 serves both iron towers.','Built · Storage shares travel to T1.','Built · Smart Plating runs on floor 6.','Empty · Proposed assembler layout. Start with one machine per product as supplies allow. Shared storage under T3 is optional.','Planned · Assumes 120 copper ore/min.','Existing steel factory · Proposed layout for 90 iron ore and 90 coal/min.','Proposed · Import plastic from oil processing.','Proposed · Import rubber. Versatile Framework comes straight from T4.'];
 function productionWeb(){
  const recipes=new Map(), sites=new Map();
  for(const [id,list] of Object.entries(towersPlan))list.slice(1).forEach(({product,items},i)=>{
