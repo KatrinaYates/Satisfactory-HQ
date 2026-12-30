@@ -34,6 +34,19 @@
 .front{background:var(--blue);color:#244b74}
 .lane{font-size:12px;font-weight:700;border-radius:6px;padding:4px 7px}
 .build article{scroll-margin-top:10px}
+.build .switch{grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 16px}
+.switch button{border-top:5px solid var(--tone);font-size:16px;min-width:0}
+.switch span{overflow-wrap:anywhere;margin:3px 0;line-height:1.25}
+.switch small{font-size:11px;font-weight:600}
+.build .web{background:white;border:1px solid #ded5ef;padding:14px;border-radius:16px;margin-bottom:18px;font-size:14px}
+.web summary{font-weight:750;cursor:pointer;color:#54398c}
+.web select{width:100%;font:inherit;font-size:16px;border-radius:10px;border:1px solid #d3c6ed;background:white;padding:10px;color:inherit}
+#webBox{text-align:center;padding:16px 0 0}
+.web button,.focusPart a{display:inline-block;background:#e4f6ef;color:#235945;border:none;border-radius:9px;padding:11px;margin:4px;font-weight:650}
+.focusPart{background:#f3ecff;border-radius:12px;font-size:17px;padding:12px;margin:10px 0;font-weight:bold;color:#553780}
+.focusPart a{background:white;color:inherit;font-size:13px}
+.web small{font-weight:700;letter-spacing:1px}
+@media(max-width:480px){.build .switch{gap:4px}.switch span{font-size:11px;min-height:2.5em;display:grid;align-content:center}.switch button{padding:8px 1px}}
 </style></head><body><div class="shell"><aside class="side"><div class="brand"><div class="mark"></div><div>Satisfactory HQ<small>FACTORY COMMAND CENTER</small></div></div><nav class="nav" aria-label="Main pages"><button data-page="today">⌂ Overview</button><button data-page="depot">▦ Supply Depot</button><button data-page="towers">▥ Towers</button><button data-page="blueprints">◇ Blueprints</button><button data-page="map">◎ World Map</button><button data-page="hq">▤ HQ Plan</button><button data-page="tips">✦ Tips & Guides</button></nav><div class="foot">Living factory plan · Updated through ChatGPT</div></aside><main class="main" id="app"><h1>Satisfactory HQ</h1><p>Loading your factory guide…</p></main></div>
 <script>
 const urls={wiki:"https://satisfactory.wiki.gg/wiki/",map:"https://satisfactory-calculator.com/en/interactive-map",library:"https://satisfactory-calculator.com/en/blueprints",smart:"https://satisfactory-calculator.com/en/blueprints/index/details/id/9169/name/Bare+Bones+Smart+Plating+Factory+(4ppm)",tower:"https://satisfactory-calculator.com/en/blueprints/index/details/id/2905/name/Assembly+Tower+%2B+Storage.MK1"};
@@ -56,10 +69,9 @@ const tip=id=>'<a class="tiplink" href="#tips/'+id+'">Related tip: '+tips.find(t
 const head=(mini,title,desc)=>'<div class="eyebrow">'+mini+'</div><h1>'+title+'</h1><p class="lead">'+desc+'</p>';
 const section=name=>'<div class="section"><h2>'+name+'</h2></div>';
 const img=(src,alt)=>'<img class="photo" src="'+src+'" alt="'+alt+'" loading="lazy" onerror="this.alt=&quot;Image unavailable: use the linked reference instead&quot;">';
-function overview(){return head("STARTER DEPOT · COMPLETE","Your factory is ready for the next chapter.","All 18 tracked production items are now confirmed automated, including Stators, Motors, Automated Wiring and Versatile Framework. Keep the base running while you prepare your next move.")+
-'<section class="hero"><div class="eyebrow">NEXT OBJECTIVE · SPACE ELEVATOR PHASE 2</div><h2>Check totals, deliver parts, unlock Tiers 5–6</h2><p>You have automated all three delivery items. Now check the output containers: <strong>1,000 Smart Plating</strong>, <strong>1,000 Versatile Framework</strong>, and <strong>100 Automated Wiring</strong>. Production is confirmed; quantities delivered are not yet confirmed.</p><div class="actions">'+btn("depot","View completed production")+btn("map","Plan the HQ move")+'</div></section>'+
-section("Your next 3 decisions")+'<div class="grid3"><div class="card"><span class="tag warn">1 · RIGHT NOW</span><h3>Check Space Elevator stock</h3><p>Compare your current container totals with the three delivery requirements. Keep the lines running until all targets are reached.</p>'+link(urls.wiki+"Space_Elevator","Verify Phase 2 requirements")+'</div><div class="card"><span class="tag">2 · NEXT</span><h3>Send the Phase 2 delivery</h3><p>Deliver only after the totals are ready. This unlocks HUB Tiers 5 and 6 and gives you new tools for your future factory.</p>'+tip("coal")+'</div><div class="card"><span class="tag">3 · THEN</span><h3>Scout the permanent campus</h3><p>Leave this depot producing while you find the right landscape, foundation area and access route for your glass HQ.</p>'+tip("future")+'</div></div>'+
-section("Starter factory completion")+'<div class="card"><span class="tag good">18 / 18 AUTOMATED · CONFIRMED</span><p>Iron Plates, Iron Rods, Screws, Reinforced Iron Plates, Rotors, Modular Frames, Wire, Cable, Copper Sheets, Steel Beams, Steel Pipes, Encased Industrial Beams, Concrete, Smart Plating, Stators, Motors, Versatile Framework, and Automated Wiring.</p><p class="note">No more mandatory production lines at your original Grass Fields starter depot. Automation completion is not the same as finishing the Phase 2 Space Elevator delivery.</p>'+btn("depot","Open all 18 items")+'</div>'+
+function overview(){return head("SPACE ELEVATOR · PHASE 3","Factory overview","Two rows, eight towers. Keep the iron lines running while you build out assembly.")+
+'<section class="hero"><div class="eyebrow">PHASE 3 · DELIVERY TARGETS</div><h2>2,500 Versatile Framework · 500 Modular Engines · 100 Adaptive Control Units</h2><p>T4 supplies framework. T8 handles engines and control units. Open the production web in Towers to trace each part.</p><div class="actions">'+btn("towers","Open tower plans")+btn("depot","Starter supplies")+'</div></section>'+
+section("Starter factory completion")+'<div class="card"><span class="tag good">18 / 18 AUTOMATED · CONFIRMED</span><p>Iron Plates, Iron Rods, Screws, Reinforced Iron Plates, Rotors, Modular Frames, Wire, Cable, Copper Sheets, Steel Beams, Steel Pipes, Encased Industrial Beams, Concrete, Smart Plating, Stators, Motors, Versatile Framework, and Automated Wiring.</p><p class="note">No more mandatory production lines at your original Grass Fields starter depot. Phase 2 is complete.</p>'+btn("depot","Open all 18 items")+'</div>'+
 section("Example production setup")+'<div class="grid"><div class="card">'+img(assemblerImg,"Real gameplay example of assembler machines and conveyors")+'<p class="caption">Reference screenshot for your completed starter production area.</p></div><div class="card"><h3>Do not dismantle yet</h3><p>This is now your established supply outpost. Keep its iron, copper, steel and assembly lines operating while you build elsewhere. Move production only when the replacement is running.</p>'+tip("storage")+'<p>'+tip("future")+'</p></div></div>'}
 function depot(){return head("CONFIRMED PRODUCTION · 18 / 18","Starter supply depot complete.","You confirmed automated production for every item in the tracked starter checklist. Search the full catalog below; optional exploration materials are suggestions only.")+
 '<div class="grid"><div class="card"><span class="tag good">COMPLETE</span><h3>18 items automated</h3><p><strong>Iron:</strong> Plates, Rods, Screws, Reinforced Plates, Rotors, Modular Frames.<br><strong>Copper:</strong> Wire, Cable, Sheets.<br><strong>Steel / advanced:</strong> Beams, Pipes, Encased Industrial Beams, Stators, Motors.<br><strong>Other:</strong> Concrete.</p></div><div class="card"><span class="tag good">ALSO AUTOMATED</span><h3>All Phase 2 parts</h3><p>Smart Plating, Versatile Framework and Automated Wiring all have automated production. Their delivery quantities are <strong>not yet confirmed</strong>.</p><p>'+tip("future")+'</p></div></div>'+
@@ -76,12 +88,12 @@ section("How to choose a good download")+'<div class="card"><ol class="steps"><l
 section("Future download wishlist")+'<div class="grid"><div class="card"><h3>Useful immediately</h3><p>Compact assembler modules · labeled storage · simple conveyor junctions · machine service aisles.</p></div><div class="card"><h3>Save for dream HQ</h3><p>Glass facades · skybridges · modular iron/steel production pods · observation decks.</p></div></div>'}
 function map(){return head("YOUR WORLD · GRASS FIELDS","A custom map, without made-up pins","The site uses real Grass Fields map imagery as a reference. Exact facility markers will need your coordinates or a save-file screenshot.")+
 '<div class="card"><img class="mapimg" src="https://satisfactory.wiki.gg/wiki/Special:Redirect/file/Grass_Fields_Map.png" alt="Reference terrain map of Grass Fields area"><p class="caption">Grass Fields reference map (Satisfactory wiki). This image is not yet an overlay of your personal save.</p><div class="chiprow"><span class="chip">● Iron starter depot: region confirmed</span><span class="chip">○ Copper factory: coordinates needed</span><span class="chip">○ Steel factory: coordinates needed</span><span class="chip">◇ Future HQ: under evaluation</span></div><div class="actions"><a class="btn" target="_blank" rel="noopener noreferrer" href="'+urls.map+'">Open full interactive world map ↗</a></div></div>'+
-section("Make the map accurate")+'<div class="grid"><div class="card"><h3>Capture your real location</h3><ol class="steps"><li>Stand at your HUB/storage in the game.</li><li>Open the map and record your X and Y.</li><li>Do the same for copper and steel, or provide a full screenshot/save.</li><li>Then we can add accurate labeled pins and future HQ comparisons.</li></ol>'+tip("coordinates")+'</div><div class="card"><h3>Location decision: not urgent</h3><p>Keep working from Grass Fields for Phase 2. Compare scenery, logistics distance and room to grow before choosing the permanent campus site.</p>'+tip("future")+'</div></div>'}
+section("Make the map accurate")+'<div class="grid"><div class="card"><h3>Capture your real location</h3><ol class="steps"><li>Stand at your HUB/storage in the game.</li><li>Open the map and record your X and Y.</li><li>Do the same for copper and steel, or provide a full screenshot/save.</li><li>Then we can add accurate labeled pins and future HQ comparisons.</li></ol>'+tip("coordinates")+'</div><div class="card"><h3>Location decision: not urgent</h3><p>Keep the starter depot running during Phase 3. Compare scenery, logistics distance and room to grow before choosing the permanent campus site.</p>'+tip("future")+'</div></div>'}
 function hq(){return head("MASTER PLAN","The future glass HQ campus","A project-plan view of the long-term vision, with prior decisions kept for reference instead of overwhelming the homepage.")+
 '<section class="hero"><div class="eyebrow">VISION</div><h2>One beautiful, expandable factory campus</h2><p>Pink glass HQ and supply wall. Blue iron, mint assembly and purple steel buildings. Upper viewing spaces, walkable streets, repeatable blueprints and future travel links.</p></section>'+
 section("Conceptual districts")+'<div class="card"><div class="campus"><div style="background:var(--blue)">Iron Works</div><div class="path">Glass bridge</div><div style="background:var(--purple)">Steel Works</div><div class="path">Walkway</div><div style="background:var(--pink)">HQ & personal storage</div><div class="path">Walkway</div><div style="background:var(--mint)">Assembly Hall</div><div class="path">Main avenue</div><div style="background:#f0f1f6">Future zone</div></div><p class="tiny">Architecture concept only, not a geographic or construction-accurate placement.</p></div>'+
-section("Project sequence")+'<div class="grid"><div class="card"><span class="tag good">PRODUCTION COMPLETE</span><h3>Starter depot ready</h3><p>All 18 tracked items are automated. Check Phase 2 delivery totals; the delivery itself is not yet confirmed.</p></div><div class="card"><span class="tag">NEXT</span><h3>Scout with accurate coordinates</h3><p>Check accessibility, views, resources and construction space.</p></div><div class="card"><span class="tag">LATER</span><h3>Build HQ shell and modules</h3><p>Workspace, storage, observation platform and repeatable blueprint pieces.</p></div><div class="card"><span class="tag">LATER</span><h3>Migrate production family by family</h3><p>Keep old production running until each new building is actually working.</p></div></div>'+
-section("Archive & prior decisions")+'<details class="disclosure"><summary>Confirmed factory history</summary><div class="detail"><p>Space Elevator Phase 1 completed; HUB Tiers 1–4 completed; coal power running; separate iron, copper and steel product containers feeding the starter depot. On November 18, 2026, all 18 tracked starter production items were confirmed automated, including the three Phase 2 components. Phase 2 delivery still unconfirmed.</p></div></details><details class="disclosure"><summary>Earlier eight-stage campus roadmap</summary><div class="detail"><ol class="steps"><li>Plan site</li><li>Build HQ</li><li>Prototype blueprints</li><li>Iron Works</li><li>Assembly Hall</li><li>Steel Works</li><li>Campus connections</li><li>Expand and decorate</li></ol></div></details><details class="disclosure"><summary>Architectural non-negotiables</summary><div class="detail"><p>Pastel pink, blue, mint and purple. Light structural framing and lots of glass. Walkways, labeled personal storage, observation mezzanines and expansion space.</p></div></details><p style="margin-top:14px">'+tip("future")+'</p>'}
+section("Project sequence")+'<div class="grid"><div class="card"><span class="tag good">PRODUCTION COMPLETE</span><h3>Starter depot ready</h3><p>All 18 tracked items are automated. Phase 3 is active. Open Towers for the current floor plans.</p></div><div class="card"><span class="tag">NEXT</span><h3>Scout with accurate coordinates</h3><p>Check accessibility, views, resources and construction space.</p></div><div class="card"><span class="tag">LATER</span><h3>Build HQ shell and modules</h3><p>Workspace, storage, observation platform and repeatable blueprint pieces.</p></div><div class="card"><span class="tag">LATER</span><h3>Migrate production family by family</h3><p>Keep old production running until each new building is actually working.</p></div></div>'+
+section("Archive & prior decisions")+'<details class="disclosure"><summary>Confirmed factory history</summary><div class="detail"><p>Space Elevator Phase 1 completed; HUB Tiers 1–4 completed; coal power running; separate iron, copper and steel product containers feeding the starter depot. On November 18, 2026, all 18 tracked starter production items were confirmed automated, including the three Phase 2 components. Phase 2 is complete.</p></div></details><details class="disclosure"><summary>Earlier eight-stage campus roadmap</summary><div class="detail"><ol class="steps"><li>Plan site</li><li>Build HQ</li><li>Prototype blueprints</li><li>Iron Works</li><li>Assembly Hall</li><li>Steel Works</li><li>Campus connections</li><li>Expand and decorate</li></ol></div></details><details class="disclosure"><summary>Architectural non-negotiables</summary><div class="detail"><p>Pastel pink, blue, mint and purple. Light structural framing and lots of glass. Walkways, labeled personal storage, observation mezzanines and expansion space.</p></div></details><p style="margin-top:14px">'+tip("future")+'</p>'}
 function tipsPage(){return head("REFERENCE · CONTEXTUAL HELP","Tips & Guides","Tap any guide or follow links from the page where the tip matters. Nothing here is required reading.")+'<div class="card">'+tips.map(t=>'<details class="disclosure" id="tip-'+t[0]+'"><summary>'+t[1]+'</summary><div class="detail"><p>'+t[2]+'</p><a href="#'+t[3]+'">Back to related page →</a></div></details>').join("")+'</div>'}
 // Build order starts at ground level. Each floor owns its belt instructions.
 // All production descends first. Fractions apply to local output before imports.
@@ -98,39 +110,104 @@ const basicIron=[
   factory('Iron Ingots','4 smelters','Iron Ore',['All',''],'Send all ingots back up. No storage split.'),
   factory('Iron Plates','2 constructors','Iron Ingots',storageOnly,'Store all plates. Feed exports from storage.'),
   basicRods,basicRods,
-  factory('Screws','2 constructors','Rods',storageOnly,'Store all screws. Feed exports from storage.')
+  factory('Screws','2 constructors','Iron Rods',storageOnly,'Store all screws. Feed exports from storage.')
 ];
 const oneAssembler='2 assemblers · 1 on, 1 off';
-const ironTowers={
-  1:basicIron,2:basicIron,
+const depotFloor=(product,items,note)=>factory(product,'Storage & routing',items,null,note);
+const assembly=(name,input,note,split=storageOnly)=>factory(name,'2 assemblers · capacity',input,split,note);
+const manufacturer=(name,input,note)=>factory(name,'1 manufacturer · custom floor',input,storageOnly,note);
+const towersPlan={
+  1:[depotFloor('Shared storage · T1 + T2','Iron Plates + Iron Rods + Screws','Merge matching products from both towers after local splits. Keep a separate bin and export belt for each part.'),...basicIron.slice(1)],
+  2:[depotFloor('Transfer to T1','Iron Plates + Iron Rods + Screws','Route storage shares across to the containers under T1. Keep the return belts here.'),...basicIron.slice(1)],
   3:[
-    towerDepot('Keep incoming parts separate from local output until after the split.'),
-    factory('Screws','2 constructors','Rods',['¾','¼'],
-      'Split local screws before adding imports. Send one whole belt back up. Split the other evenly between up and storage.'),
-    factory('Reinforced Iron Plates','2 assemblers · Both on','Plates + Screws',half,
-      'Send one assembler’s output back up. Store the other.'),
-    factory('Rotors',oneAssembler,'Rods + Screws',half,'Split the rotor belt evenly.'),
-    factory('Modular Frames',oneAssembler,'Reinforced Plates + Rods',storageOnly,'No split needed.'),
-    factory('Smart Plating',oneAssembler,'Reinforced Plates + Rotors',storageOnly,'No split needed.')
+    depotFloor('Advanced iron storage','Screws + Reinforced Iron Plates + Rotors + Modular Frames','Keep local splits separate from imports. Reserve space here for T4 exports if you share storage.'),
+    factory('Screws','2 constructors','Iron Rods',['¾','¼'],'Split local screws before adding imports. Return one belt plus half of the other. Store the rest.'),
+    factory('Reinforced Iron Plates','2 assemblers · both on','Iron Plates + Screws',half,'Return half for frames. Export the stored share to T4 for Smart Plating.'),
+    factory('Rotors',oneAssembler,'Iron Rods + Screws',storageOnly,'Export to T4 for Motors and Smart Plating. If Smart Plating stays here, keep the original half-up split.'),
+    factory('Modular Frames',oneAssembler,'Reinforced Iron Plates + Iron Rods',storageOnly,'Feed T4 and T8 from storage.')
+  ],
+  4:[
+    depotFloor('Assembly routing','All six outputs','Keep the stator return local. Optionally run separate storage belts to T3.'),
+    assembly('Smart Plating','Reinforced Iron Plates + Rotors','Feed Modular Engines in T8. Skip this floor if T3 already makes enough.'),
+    assembly('Versatile Framework','Modular Frames + Steel Beams','Deliver directly to the Space Elevator from storage.'),
+    assembly('Stators','Steel Pipes + Wire','Split between Motors and Automated Wiring at the base. Store surplus once both lines fill.',['As needed','Surplus']),
+    assembly('Motors','Rotors + Stators','Export to T8 for Modular Engines.'),
+    assembly('Automated Wiring','Stators + Cable','Export to T8 for Adaptive Control Units.'),
+    assembly('Encased Industrial Beams','Steel Beams + Concrete','Bring in concrete separately. Export beams to T8 for Heavy Modular Frames.')
+  ],
+  5:[
+    depotFloor('Copper storage','Wire + Cable + Copper Sheets','Merge both wire floors before splitting. Merge sheets into their own container.'),
+    factory('Copper Ingots','4 smelters','Copper Ore',['All',''],'Split evenly between wire and sheet production.'),
+    ...[3,4].map(()=>factory('Wire','2 constructors','Copper Ingots',half,'Send half the combined wire back up for cable. T4 needs the other half for stators.')),
+    factory('Cable','2 constructors · 1 on','Wire',storageOnly,'Export to T4 and T7.'),
+    factory('Copper Sheets','2 constructors','Copper Ingots',storageOnly,'Feed Circuit Boards in T7.'),
+    factory('Copper Sheets','2 constructors · 1 on','Copper Ingots',storageOnly,'Merge with the other sheet belt at the bottom.')
+  ],
+  6:[
+    depotFloor('Steel storage','Steel Beams + Steel Pipes','Keep separate belts for beams and pipes.'),
+    factory('Steel Ingots','2 foundries','Iron Ore + Coal',['All',''],'Send two thirds to beams and one third to pipes. A single manifold also works once filled.'),
+    factory('Steel Beams','2 constructors · 1 on','Steel Ingots',storageOnly,'Supply Versatile Framework and Encased Industrial Beams in T4.'),
+    factory('Steel Pipes','2 constructors · 1 on','Steel Ingots',storageOnly,'Supply Stators in T4 and Heavy Modular Frames in T8.')
+  ],
+  7:[
+    depotFloor('Electronics storage','Circuit Boards + Computers','Keep a separate board export for T8.'),
+    assembly('Circuit Boards','Copper Sheets + Plastic','For the Phase 3 order, reserve 800 boards for computers and 500 for direct use in T8.',['8/13','5/13']),
+    manufacturer('Computers','Circuit Boards + Cable + Plastic','Feed Adaptive Control Units in T8.')
+  ],
+  8:[
+    depotFloor('Final assembly storage','Heavy Modular Frames + Modular Engines + Adaptive Control Units','Return frames here for the upper floor. Export both finished project parts to the elevator.'),
+    factory('Heavy Modular Frames','1 manufacturer · custom floor','Modular Frames + Steel Pipes + Encased Industrial Beams + Screws',['All',''],'Return the first 100 frames for Adaptive Control Units. Store any extras.'),
+    manufacturer('Modular Engines','Motors + Rubber + Smart Plating','Deliver 500 to the Space Elevator.'),
+    manufacturer('Adaptive Control Units','Automated Wiring + Circuit Boards + Heavy Modular Frames + Computers','Deliver 100 to the Space Elevator.')
   ]
 };
+const names=['','Basic Iron','Basic Iron','Advanced Iron','Assembly','Copper','Steel','Electronics','Manufacturing'];
+const notes=['','Built · Shared storage under T1 serves both iron towers.','Built · Storage shares travel to T1.','Built · The five-floor plan assigns Smart Plating to T4. If your original sixth floor still makes it, keep that line and skip T4 floor 2.','Empty · Proposed assembler layout. Start with one machine per product as supplies allow. Shared storage under T3 is optional.','Planned · Assumes 120 copper ore/min.','Existing steel factory · Proposed layout for 90 iron ore and 90 coal/min.','Proposed · Import plastic from oil processing.','Proposed · Import rubber. Versatile Framework comes straight from T4.'];
+function productionWeb(){
+ const recipes=new Map(), sites=new Map();
+ for(const [id,list] of Object.entries(towersPlan))list.slice(1).forEach(({product,items},i)=>{
+   recipes.set(product,items.split(' + '));
+   if(!sites.has(product))sites.set(product,[]);
+   sites.get(product).push('<a href="#towers/'+id+'/'+(i+2)+'">T'+id+' · F'+(i+2)+'</a>');
+ });
+ recipes.set('Concrete',['Limestone']);
+ for(const p of ['Plastic','Rubber'])recipes.set(p,['Crude Oil']);
+ const parts=[...new Set([...recipes.keys(),...[...recipes.values()].flat()])].sort();
+ const targets={'Versatile Framework':'2,500','Modular Engines':'500','Adaptive Control Units':'100'};
+ const box=document.getElementById('webBox');
+ const select=document.getElementById('partChoice');
+ select.innerHTML=parts.map(p=>'<option>'+p+'</option>').join('');
+ function show(part){
+   select.value=part;
+   const chips=list=>list.map(p=>'<button data-part="'+p+'">'+p+'</button>').join('');
+   const uses=[...recipes].filter(([,inputs])=>inputs.includes(part)).map(([p])=>p);
+   box.innerHTML='<small>INPUTS</small><div>'+ (chips(recipes.get(part)||[])||'Raw resource')+'</div><div class="focusPart">↓ &nbsp; '+part+'<div>'+(sites.get(part)?.join(' ')||'External supply')+'</div></div><small>↓ USED FOR</small><div>'+chips(uses)+(targets[part]?'<b>Space Elevator · '+targets[part]+'</b>':'')+'</div>';
+ }
+ select.onchange=()=>show(select.value);
+ box.onclick=e=>{if(e.target.dataset.part){show(e.target.dataset.part);select.focus({preventScroll:true})}};
+ show('Adaptive Control Units');
+}
 function splitLabels(split){
   if(!split)return '';
   const [up,stored]=split;
   return `<span class="lanes">${up?`<span class="lane back">↑ ${up} back up</span>`:''}${stored?`<span class="lane front">${stored} in storage</span>`:''}</span>`;
 }
 function towers(){
-  return '<section class="build"><h1>Towers</h1><div id="towerView"></div></section>';
+  return '<section class="build"><h1>Towers</h1><details class="web"><summary>Phase 3 · Production web</summary><p>Choose a part, follow its connections or tap a floor to open it.</p><select id="partChoice" aria-label="Part"></select><div id="webBox" aria-live="polite"></div><p>Default Space Elevator deliveries</p><p>1 · 50 Smart Plating<br>2 · 1,000 Smart Plating, 1,000 Versatile Framework, 100 Automated Wiring<br><strong>3 · 2,500 Versatile Framework, 500 Modular Engines, 100 Adaptive Control Units</strong></p><a href="https://satisfactory.wiki.gg/wiki/Space_Elevator">Space Elevator reference ↗</a></details><div id="towerView"></div></section>';
 }
 function drawTower(){
   const view=document.getElementById('towerView');
   const [,tower,floor]=location.hash.split('/');
-  let id=/^[123]$/.test(tower)?Number(tower):3;
-  let open=/^[1-6]$/.test(floor)?Number(floor):0;
+  productionWeb();
+  let id=/^[1-8]$/.test(tower)?Number(tower):4;
+  let open=/^[1-7]$/.test(floor)&&Number(floor)<=towersPlan[id].length?Number(floor):0;
   function paint(){
-    const floors=ironTowers[id];
-    view.innerHTML=`<div class="switch" role="group" aria-label="Choose a tower">${[1,2,3].map(i=>
-      `<button data-tower="${i}" aria-pressed="${i===id}">Tower ${i}<span>${i===3?'Advanced Iron':'Basic Iron'}</span></button>`).join('')}</div>
+    const floors=towersPlan[id];
+    view.innerHTML=`${[[1,2,5,6],[3,4,7,8]].map((row,r)=>`<div class="eyebrow">${r?'Front':'Back'} row</div><div class="switch" role="group" aria-label="${r?'Front':'Back'} row">${row.map(i=>
+      `<button data-tower="${i}" style="--tone:${['','#72bfde','#72bfde','#ee93bb','#ee93bb','#f3ac6b','#b59ee5','#71c2a4','#ead16f'][i]}" aria-pressed="${i===id}">T${i}<span>${names[i]}</span><small>${towersPlan[i].length} floors</small></button>`).join('')}</div>`).join('')}
+      <h2>T${id} · ${names[id]}</h2><p class="hint">${notes[id]}</p>
+      ${id>=7?'<p class="hint">Test the manufacturer and its belts before stacking. Allow a wider or taller module if needed.</p>':''}
+      <div class="trackKey"><span>↓ Front · outputs</span><span>↑ Back · inputs</span></div>
       <p class="hint">${bottomRule}</p>
       ${floors.map(({product,blueprint,items,split,note},index)=>{
         const n=index+1;
@@ -140,7 +217,7 @@ function drawTower(){
             ${note}
             ${n<floors.length?`<button class="go" data-next="${n+1}">Next floor</button>`:''}
           </div></article>`;
-      }).join('')}`;
+      }).join('')}<p class="hint">${floors.length} planned floors including storage or routing. Conveyor basements are excluded. ${7-floors.length} spare if you build to a common seven-floor roofline.</p>`;
   }
   view.onclick=event=>{
     const button=event.target.closest('button');
